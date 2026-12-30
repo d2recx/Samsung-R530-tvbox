@@ -1,0 +1,4 @@
+config/tvbox/config.json
+*.png
+__pycache__/
+*.bak

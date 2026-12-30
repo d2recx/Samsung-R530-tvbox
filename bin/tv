@@ -1,0 +1,4 @@
+#!/bin/bash
+pkill -f chromium
+rm -f ~/.config/chromium/Singleton*
+exec startx ~/.local/bin/tv-session -- :0 vt1

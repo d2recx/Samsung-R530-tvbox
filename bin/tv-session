@@ -1,0 +1,27 @@
+#!/bin/bash
+export DISPLAY=:0
+setxkbmap us
+~/.local/bin/hdmi-watch.sh &
+xset s off s noblank -dpms
+xsetroot -solid "#000000"
+dunst &
+openbox &
+nohup python3 ~/.local/bin/tv-remote.py >/dev/null 2>&1 &
+
+while true; do
+  rm -rf ~/.config/chromium/Singleton*
+  chromium \
+    --kiosk \
+    --start-fullscreen \
+    --window-size=1280,720 \
+    --window-position=0,0 \
+    --disk-cache-size=52428800 \
+    --disable-background-networking \
+    --disable-sync \
+    --disable-translate \
+    --disable-quic \
+    --enable-features=WebContentsForceDark \
+    --no-first-run \
+    file://$HOME/.local/share/tv-home.html
+  sleep 0.2
+done

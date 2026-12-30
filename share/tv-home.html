@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>TV Box Home</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1117;
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 54px;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .search-box {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 21px;
+    border-radius: 14px;
+    border: 2px solid #30363d;
+    background: #161b22;
+    color: #fff;
+    outline: none;
+    min-width: 0;
+  }
+  input:focus { border-color: #58a6ff; }
+  button {
+    padding: 16px 24px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 14px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-ya { background: #d93025; }
+  .btn-go { background: #1a73e8; }
+
+  .qr-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #161b22;
+    border: 2px solid #30363d;
+    border-radius: 14px;
+    padding: 8px 14px;
+    flex-shrink: 0;
+  }
+  .qr-card img {
+    width: 78px;
+    height: 78px;
+    border-radius: 8px;
+    background: #fff;
+    padding: 4px;
+  }
+  .qr-info { font-size: 13px; color: #8b949e; line-height: 1.35; }
+  .qr-info strong { color: #58a6ff; font-size: 15px; display: block; margin: 2px 0; }
+
+  .grid-apps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 210px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    border: 2px solid rgba(255,255,255,0.12);
+    text-align: center;
+    padding: 14px;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  a.card:hover, a.card:focus { transform: scale(1.04); border-color: #fff; }
+  .rutube { background: linear-gradient(135deg, #00a8e8, #00509d); }
+  .tv { background: linear-gradient(135deg, #10b981, #047857); }
+  .vk { background: linear-gradient(135deg, #0077ff, #004499); }
+  .youtube { background: linear-gradient(135deg, #ff0000, #990000); }
+  .web { background: linear-gradient(135deg, #f39c12, #d35400); }
+  .sub { font-size: 14px; font-weight: 400; opacity: 0.88; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <form class="search-box" onsubmit="doSearch('ya'); return false;">
+      <input id="q" type="text" placeholder="Поиск в интернете..." autocomplete="off">
+      <button type="button" class="btn-ya" onclick="doSearch('ya')">Яндекс</button>
+      <button type="button" class="btn-go" onclick="doSearch('go')">Google</button>
+    </form>
+
+    <div class="qr-card">
+      <img id="qr-img" src="http://127.0.0" alt="QR">
+      <div class="qr-info">
+        Пульт с телефона:
+        <strong id="remote-url">Подключение...</strong>
+        Наведите камеру
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-apps">
+    <a class="card rutube" href="https://rutube.ru">RUTUBE<span class="sub">Видео и шоу</span></a>
+    <a class="card tv" href="https://rutube.ru">ТВ-каналы<span class="sub">Прямой эфир Rutube</span></a>
+    <a class="card vk" href="https://vkvideo.ru">VK Видео<span class="sub">Фильмы и блогеры</span></a>
+    <a class="card youtube" href="https://youtube.com">YouTube<span class="sub">Видеохостинг</span></a>
+    <a class="card web" href="https://google.com">Google<span class="sub">Браузер и сайты</span></a>
+  </div>
+
+  <script>
+    const API = 'http://127.0.0.1:8000';
+
+    function doSearch(engine) {
+      const val = document.getElementById('q').value.trim();
+      if (!val) {
+        location.href = engine === 'ya' ? 'https://ya.ru' : 'https://google.com';
+        return;
+      }
+      location.href = engine === 'ya'
+        ? 'https://ya.ru' + encodeURIComponent(val)
+        : 'https://google.com' + encodeURIComponent(val);
+    }
+
+    let lastUrl = '';
+    async function syncInfo() {
+      try {
+        const res = await fetch(API + '/info');
+        const data = await res.json();
+        if (data.url && data.url !== lastUrl) {
+          lastUrl = data.url;
+          document.getElementById('remote-url').textContent = data.url.replace('http://', '').split('/?')[0];
+          document.getElementById('qr-img').src = API + '/qr.png?t=' + Date.now();
+        }
+      } catch (e) {}
+    }
+    syncInfo();
+    setInterval(syncInfo, 5000);
+  </script>
+</body>
+</html>

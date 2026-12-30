@@ -1,0 +1,21 @@
+[Unit]
+Description=Zapret DPI Bypass for TVBox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/nft delete table inet zapret
+ExecStartPre=/usr/bin/nft add table inet zapret
+ExecStartPre=/usr/bin/nft add chain inet zapret postrouting { type filter hook postrouting priority mangle \; }
+ExecStartPre=/usr/bin/nft add rule inet zapret postrouting oifname "wlp2s0" tcp dport 443 ct original packets 1-12 queue num 200 bypass
+ExecStart=/opt/zapret/nfq/nfqws --qnum=200 \
+  --filter-tcp=443 --hostlist-domains=googlevideo.com,ytimg.com,ggpht.com,googleapis.com --ip-id=zero --dpi-desync=hostfakesplit --dpi-desync-fooling=ts --dpi-desync-hostfakesplit-mod=host=google.com --new \
+  --filter-tcp=443 --hostlist-domains=youtube.com,youtu.be --dpi-desync=fake,multisplit --dpi-desync-split-seqovl=480 --dpi-desync-split-pos=1 --dpi-desync-fooling=ts --dpi-desync-repeats=4 --dpi-desync-split-seqovl-pattern=/opt/zapret/files/fake/stun2.bin --dpi-desync-fake-tls=/opt/zapret/files/fake/tls_clienthello_www_sferum_ru.bin
+ExecStopPost=-/usr/bin/nft delete table inet zapret
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

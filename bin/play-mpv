@@ -1,0 +1,15 @@
+#!/bin/bash
+export DISPLAY=:0
+xdotool key Escape
+sleep 0.1
+xdotool key ctrl+l
+sleep 0.1
+xdotool key ctrl+c
+sleep 0.1
+URL=$(xclip -o -selection clipboard)
+if [[ "$URL" == http* ]]; then
+  pkill -x mpv
+  xdotool key space
+  notify-send -t 2500 "🎬 Запуск MPV" "Загружаю видеопоток..."
+  mpv --fs --ontop --no-border --force-window=immediate --geometry=100%:100% --autofit=100%x100% --video-sync=display-resample --cache=yes --demuxer-max-bytes=150M --ytdl-format="bestvideo[height<=720][fps<=30]+bestaudio/best[height<=720]" "$URL" &
+fi

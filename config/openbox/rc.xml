@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org">
+  <applications>
+    <application class="*">
+      <decor>no</decor>
+      <maximized>yes</maximized>
+      <fullscreen>yes</fullscreen>
+    </application>
+  </applications>
+
+  <keyboard>
+    <!-- Прямая кнопка Домой: Звёздочка (*) -->
+    <keybind key="KP_Multiply">
+      <action name="Execute"><command>sh -c 'pkill -x mpv; pkill -f chromium'</command></action>
+    </keybind>
+
+    <!-- Комбинации через . (Del) — NumLock ВЫКЛ -->
+    <keybind key="KP_Delete">
+      <keybind key="KP_Home"><action name="Execute"><command>sh -c 'pkill -x mpv; pkill -f chromium'</command></action></keybind>
+      <keybind key="KP_Insert"><action name="Execute"><command>sh -c 'pgrep -x mpv >/dev/null && pkill -x mpv || xdotool key XF86Back'</command></action></keybind>
+      <keybind key="KP_Begin"><action name="Execute"><command>xdotool key space</command></action></keybind>
+      <keybind key="KP_Up"><action name="Execute"><command>xdotool key Up</command></action></keybind>
+      <keybind key="KP_Down"><action name="Execute"><command>xdotool key Down</command></action></keybind>
+      <keybind key="KP_Left"><action name="Execute"><command>xdotool key Left</command></action></action></keybind>
+      <keybind key="KP_Right"><action name="Execute"><command>xdotool key Right</command></action></keybind>
+      <keybind key="KP_Enter"><action name="Execute"><command>xdotool key Return</command></action></keybind>
+      <keybind key="KP_Add"><action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ +5%</command></action></keybind>
+      <keybind key="KP_Subtract"><action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
+    </keybind>
+
+    <!-- Комбинации через . (Del) — NumLock ВКЛ -->
+    <keybind key="KP_Decimal">
+      <keybind key="KP_7"><action name="Execute"><command>sh -c 'pkill -x mpv; pkill -f chromium'</command></action></keybind>
+      <keybind key="KP_0"><action name="Execute"><command>sh -c 'pgrep -x mpv >/dev/null && pkill -x mpv || xdotool key XF86Back'</command></action></keybind>
+      <keybind key="KP_5"><action name="Execute"><command>xdotool key space</command></action></keybind>
+      <keybind key="KP_8"><action name="Execute"><command>xdotool key Up</command></action></keybind>
+      <keybind key="KP_2"><action name="Execute"><command>xdotool key Down</command></action></keybind>
+      <keybind key="KP_4"><action name="Execute"><command>xdotool key Left</command></action></keybind>
+      <keybind key="KP_6"><action name="Execute"><command>xdotool key Right</command></action></keybind>
+      <keybind key="KP_Enter"><action name="Execute"><command>xdotool key Return</command></action></keybind>
+      <keybind key="KP_Add"><action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ +5%</command></action></keybind>
+      <keybind key="KP_Subtract"><action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
+    </keybind>
+  </keyboard>
+</openbox_config>
